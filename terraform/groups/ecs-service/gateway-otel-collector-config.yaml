@@ -9,6 +9,12 @@ receivers:
       http:
         endpoint: 127.0.0.1:4319
 processors:
+
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 15
+
   batch/traces:
     timeout: 1s
     send_batch_size: 50
@@ -104,11 +110,11 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [filter/drop_healthcheck_attributes,transform/consumer_service_name,transform/http_status_code,tail_sampling,batch/traces]
+      processors: [memory_limiter,filter/drop_healthcheck_attributes,transform/consumer_service_name,transform/http_status_code,tail_sampling,batch/traces]
       exporters: [debug,awsxray]
     metrics:
       receivers: [otlp]
-      processors: [batch/metrics]
+      processors: [memory_limiter,batch/metrics]
       exporters: [awsemf]
     metrics/collector:
       receivers: [otlp/telemetry]

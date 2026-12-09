@@ -73,6 +73,8 @@ module "ecs-service-otel-collector-gateway" {
   # OTEL Collector gateway configurations
   container_command = [ "--config",  "env:AOT_CONFIG_CONTENT" ]
 
+  task_environment = local.task_environment
+
   task_secrets                = [
     {
       "name": "AOT_CONFIG_CONTENT",

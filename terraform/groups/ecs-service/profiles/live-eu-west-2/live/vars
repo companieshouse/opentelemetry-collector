@@ -1,3 +1,6 @@
 environment = "live"
 aws_profile = "live-eu-west-2"
 
+required_cpus   = 512
+required_memory = 1024
+go_mem_limit    = "655MiB"
