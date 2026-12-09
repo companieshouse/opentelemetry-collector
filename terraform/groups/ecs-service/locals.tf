@@ -24,4 +24,11 @@ locals {
   stack_secrets              = jsondecode(data.vault_generic_secret.stack_secrets.data_json)
   application_subnet_pattern = local.stack_secrets["application_subnet_pattern"]
 
+  task_environment = [
+    {
+      "name": "GOMEMLIMIT",
+      "value": var.go_mem_limit
+    }
+  ]
+
 }

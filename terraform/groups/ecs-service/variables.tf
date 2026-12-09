@@ -115,6 +115,12 @@ variable "log_level" {
   description = "The log level for services to use: trace, debug, info or error"
 }
 
+variable "go_mem_limit" {
+  type        = string
+  description = "The GOMEMLIMIT soft memory limit for the Go runtime, e.g. 410MiB"
+  default     = "410MiB"
+}
+
 variable "opentelemetry_collector_version" {
   type        = string
   description = "The version of the application container to run."
